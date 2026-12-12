@@ -24,14 +24,14 @@ public class SlotDispenserClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        toggleKey = KeyMappingHelper.registerKeyBinding(new KeyMapping(
+        toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.slotdispenser.toggle",
                 InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_G,
                 CATEGORY
         ));
 
-        menuKey = KeyMappingHelper.registerKeyBinding(new KeyMapping(
+        menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.slotdispenser.menu",
                 InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_H,
