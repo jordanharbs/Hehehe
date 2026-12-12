@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.example.slotdispenser.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ClientLevelEntityMixin",
+    "ItemEntityRendererMixin",
+    "DispenserScreenMixin",
+    "AbstractContainerScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

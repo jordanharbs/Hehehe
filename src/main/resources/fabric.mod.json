@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "slotdispenser",
+  "version": "${version}",
+  "name": "Slot Dispenser (Visual)",
+  "description": "Client-side visual override for dispenser item drops, dispenser GUI, and inventory display.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.slotdispenser.SlotDispenserClient"
+    ]
+  },
+  "mixins": [
+    "slotdispenser.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~26.3",
+    "fabric-api": "*"
+  }
+}
