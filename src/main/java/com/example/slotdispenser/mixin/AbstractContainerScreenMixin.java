@@ -3,6 +3,7 @@ package com.example.slotdispenser.mixin;
 import com.example.slotdispenser.VisualConfigState;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -13,11 +14,16 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.List;
+
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenMixin {
 
     @Shadow
     protected Slot hoveredSlot;
+
+    @Shadow
+    protected abstract List<Component> getTooltipFromContainerItem(ItemStack stack);
 
     @ModifyVariable(
             method = "extractSlot",
@@ -43,7 +49,7 @@ public abstract class AbstractContainerScreenMixin {
                 AbstractContainerScreen<?> self = (AbstractContainerScreen<?>) (Object) this;
                 graphics.setTooltipForNextFrame(
                         self.getFont(),
-                        self.getTooltipFromContainerItem(visual),
+                        this.getTooltipFromContainerItem(visual),
                         visual.getTooltipImage(),
                         mouseX,
                         mouseY
